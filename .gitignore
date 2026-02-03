@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.yarn/install-state.gz
+.DS_Store
+**/._*
+.AppleDouble/
+**/.AppleDouble/
+
+# Agent artifacts
+docs/prds/**/agent-logs/
+docs/prds/**/agent-prompts/
+
+var/
+
+tmp/
+
+test/**/*.js

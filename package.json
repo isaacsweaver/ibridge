@@ -1,0 +1,58 @@
+{
+  "name": "ibridge",
+  "private": true,
+  "version": "0.0.0",
+  "description": "iMessage bridge daemon and CLI",
+  "license": "UNLICENSED",
+  "files": [
+    "dist/**",
+    "package.json",
+    "README.md"
+  ],
+  "bin": "dist/cli.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./imessage": {
+      "types": "./dist/imessage.d.ts",
+      "require": "./dist/imessage.js",
+      "default": "./dist/imessage.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "imessage": ["dist/imessage.d.ts"]
+    }
+  },
+  "scripts": {
+    "clean:appledouble": "tsx scripts/clean-appledouble.ts",
+    "prebuild": "yarn clean:appledouble",
+    "postbuild": "yarn clean:appledouble",
+    "pretest": "yarn clean:appledouble",
+    "posttest": "yarn clean:appledouble",
+    "prepack": "yarn build",
+    "build": "tsx scripts/run-with-cleanup.ts -- tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "dev:watch": "tsx watch src/cli.ts",
+    "prestart": "yarn build",
+    "test": "tsx scripts/run-with-cleanup.ts -- vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.13.0",
+    "glob": "^13.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.9"
+  }
+}
